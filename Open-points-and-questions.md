@@ -1,0 +1,1 @@
+- We know how to achieve one star celestial alignment using the `530` command but we don't know if repeating the process several time with different stars would enhance the alignment or if only the last one would be taken into account
