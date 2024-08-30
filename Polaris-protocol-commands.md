@@ -118,7 +118,7 @@ These are the move that could be achieved using the left virtual joystick in the
 1&532&3&key:<key>;state:<state>;level:<speed>;#
 
 key: 0 for the left key, 1 for the right key, this allow to choose the direction of the rotation
-state: 0 release the key (stop moving), 1 press the key (start moving)
+state: 0 release the key (stop moving), 1 press the key (start moving), 2 ? (seems like 1)
 speed: rotation speed between 1 and 5
 ```
 
@@ -128,7 +128,7 @@ and one for the alt axis:
 1&533&3&key:<key>;state:<state>;level:<speed>;#
 
 key: 0 for the up key, 1 for the down key, , this allow to choose the direction of the rotation
-state: 0 release the key (stop moving), 1 press the key (start moving)
+state: 0 release the key (stop moving), 1 press the key (start moving), 2 ? (seems like 1)
 speed: rotation speed between 1 and 5
 ```
 
@@ -139,6 +139,6 @@ This is the command to achieve precision rotation around the astro axis:
 1&534&3&key:<key>;state:<state>;level:<speed>;#
 
 key: 0 for the left key, 1 for the right key, this allow to choose the direction of the rotation
-state: 0 release the key (stop moving), 1 press the key (start moving)
+state: 0 release the key (stop moving), 1 press the key (start moving), 2 ? (seems like 1)
 speed: rotation speed between 1 and 5
 ```
