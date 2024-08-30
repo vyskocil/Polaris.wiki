@@ -102,4 +102,4 @@ The Polaris should respond with:
 
 `531@ret:1;#`
 
-Àfter some other commands (goto `519`, compass `527`, move `534`) we may receive a `531` response but with other `ret` value 0,2 or 3. 
+After some other commands (goto `519`, compass `527`, move `534`) we may receive a `531` response but with other `ret` value like 0,2 or 3. 
