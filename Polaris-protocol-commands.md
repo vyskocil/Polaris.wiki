@@ -1,0 +1,72 @@
+## Goto
+The goto command allow to move the head toward a given target designated by its altitude-azimuth coordinates (alt,az).
+The command has the following form:
+
+```
+1&519&3&state:1;yaw:<az>;pitch:<alt>;lat:<latitude>;track:<track>;speed:<track_speed>;lng:<longitude>;#
+
+az: the azimuth of the target
+alt: the altitude of the target
+track: 1 to start tracking after goto, 0 otherwise
+track_speed: 0 for stars
+latitude: the latitude of the current location
+longitude: the longitude of the current location
+```
+
+The polaris respond either with an error code if the move is not possible:
+
+`519@ret:-1;track:1;#` 
+
+Or with the following response:
+
+`519@ret:1;track:1;#`
+
+then it start moving toward the target and when it is reached it send the following:
+
+`519@ret:0;track:1;#`
+
+## One star alignment
+
+The celestial alignment is achieved in 3 steps:
+
+### Goto
+
+The goto command is used to move to the star used for the alignment, with no tracking.
+
+### Start alignment
+
+This command starts the alignment process:
+```
+1&530&3&step:1;yaw:<az>;pitch:<alt>;lat:<latitude>;num:1;lng:<longitude>;#
+
+az: the azimuth of the target for the alignment
+alt: the altitude of the target for the alignment
+latitude: the latitude of the current location
+longitude: the longitude of the current location
+```
+
+Then the Polaris responds with:
+
+`530@step:1;ret:0;#`
+
+### Adjust the alignment
+The adjustment star should be centered using the different move commands 
+
+### Validate alignment
+
+* Celestial alignement step 2 (after step 1 and centering the alignment object with rotation cmd)
+
+```
+1&530&3&step:2;yaw:<az>;pitch:<alt>;lat:<latitude>;num:1;lng:<longitude>;#
+
+az: the azimuth of the target for the alignment
+alt: the altitude of the target for the alignment
+latitude: the latitude of the current location
+longitude: the longitude of the current location
+```
+
+Then the Polaris responds with:
+
+`530@step:2;ret:0;#`
+
+
