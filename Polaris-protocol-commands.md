@@ -80,4 +80,26 @@ state: 0 stop tracking, 1 start tracking
 speed: 0 for compensating star rotation
 ```
 
+The Polaris should respond with:
 
+`531@ret:1;#`
+
+Àfter some other commands (goto `519`, compass `527`, move `534`) we may receive a `531` response but with other `ret` value 0,2 or 3. 
+
+## Compass alignment
+This is the first step when going to astro mode in the smartphone app to orient the head versus the North. The command used to set the orientation is the following:
+
+```
+1&527&3&compass:<angle>;lat:<latitude>;lng:<longitude>;#
+
+angle: orientation of the head (the compass value given by the smartphone when put on the side of the Polaris)
+latitude: the latitude of the current location
+longitude: the longitude of the current location
+```
+
+The Polaris should respond with:
+
+```
+531@ret:0;#
+527@ret:0;#
+```
