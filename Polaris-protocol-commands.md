@@ -69,4 +69,15 @@ Then the Polaris responds with:
 
 `530@step:2;ret:0;#`
 
+## Start / stop tracking
+
+The command used to start or stop the tracking is:
+
+```
+1&531&3&state:<state>;speed:<speed>;# 
+
+state: 0 stop tracking, 1 start tracking
+speed: 0 for compensating star rotation
+```
+
 
