@@ -26,7 +26,7 @@ then it start moving toward the target and when it is reached it send the follow
 `519@ret:0;track:1;#`
 
 ## Compass alignment
-This is the first step when going to astro mode in the smartphone app to orient the head versus the North. The command used to set the orientation is the following:
+This is the first step when going to astro mode in the smartphone app this allow to orient the head versus the North. The command used to set the orientation is the following:
 
 ```
 1&527&3&compass:<angle>;lat:<latitude>;lng:<longitude>;#
