@@ -107,3 +107,38 @@ state: 0 if we asked to stop or 1 if we asked to start tracking
 ```
 
 After some other commands (goto `519`, compass `527`, turn around astro axis `534`) we may receive a `531` response with `ret` value in 0...3. 
+
+## Precision moves
+These are the moves that could be done in the smartphone app using the virtual joysticks in precision mode with speed between 0 and 5.
+
+### Rotations around alt and az axis
+These are the move that could be achieved using the left virtual joystick in the app, there are two commands which react to the key press and release on the virtual keys, one for the az axis:
+
+```
+1&532&3&key:<key>;state:<state>;level:<speed>;#
+
+key: 0 for the left key, 1 for the right key
+state: 0 release the key (stop moving), 1 press the key (start moving)
+speed: rotation speed between 1 and 5
+```
+
+and one for the alt axis:
+
+```
+1&533&3&key:<key>;state:<state>;level:<speed>;#
+
+key: 0 for the up key, 1 for the down key
+state: 0 release the key (stop moving), 1 press the key (start moving)
+speed: rotation speed between 1 and 5
+```
+
+### Rotation around astro axis
+This is the command to achieve precision rotation around the astro axis:
+
+```
+1&534&3&key:<key>;state:<state>;level:<speed>;#
+
+key: 0 for the left key, 1 for the right key
+state: 0 release the key (stop moving), 1 press the key (start moving)
+speed: rotation speed between 1 and 5
+```
