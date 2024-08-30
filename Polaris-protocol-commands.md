@@ -100,6 +100,10 @@ speed: 0 for compensating star rotation
 
 The Polaris should respond with:
 
-`531@ret:1;#`
+```
+531@ret:<state>;#
 
-After some other commands (goto `519`, compass `527`, move `534`) we may receive a `531` response but with other `ret` value like 0,2 or 3. 
+state: 0 if we asked to stop or 1 if we asked to start tracking
+```
+
+After some other commands (goto `519`, compass `527`, turn around astro axis `534`) we may receive a `531` response with `ret` value in 0...3. 
