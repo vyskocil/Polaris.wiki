@@ -45,14 +45,31 @@ ret: 0 if successful
 ## Quick move (513, 514, 521)
 
 ### Rotation around az axis
+This command rotate the head around the az axis at a given speed for a small amount of time (0.1s). To achieve long rotation the command should be repeated every 0.05s
 
 ```
 1&513&3&speed:<speed>;#
 
-speed: rotation speed in [-2000...2000]
+speed: rotation speed in [-2000...2000], positive value rotate clockwise
 ```
 
+If the tracking was ongoing (track:1), the tracking is suspended and the Polaris respond the first time with the following:
+
+```
+531@ret:2;#
+```
+
+If the timeout (about 0.1s) expire since the last reveived `513` command, the tracking is restored and the Polaris respond:
+
+```
+531@ret:1;#
+```
+
+
 ### Rotation around alt axis
+
+This command rotate the head around the alt axis at a given speed for a small amount of time (0.1s). To achieve long rotation the command should be repeated every 0.05s
+
 
 ```
 1&514&3&speed:<speed>;#
@@ -60,12 +77,38 @@ speed: rotation speed in [-2000...2000]
 speed: rotation speed in [-2000...2000]
 ```
 
+If the tracking was ongoing (track:1), the tracking is suspended and the Polaris respond the first time with the following:
+
+```
+531@ret:2;#
+```
+
+If the timeout (about 0.1s) expire since the last reveived `514` command, the tracking is restored and the Polaris respond:
+
+```
+531@ret:1;#
+```
+
 ### Rotation around astro axis
 
 ```
 1&521&3&speed:<speed>;#
 
+This command rotate the head around the astro axis at a given speed for a small amount of time (0.1s). To achieve long rotation the command should be repeated every 0.05s
+
 speed: rotation speed in [-2000...2000]
+```
+
+If the tracking was ongoing (track:1), the tracking is suspended and the Polaris respond the first time with the following:
+
+```
+531@ret:2;#
+```
+
+If the timeout (about 0.1s) expire since the last reveived `521` command, the tracking is restored and the Polaris respond:
+
+```
+531@ret:1;#
 ```
 
 ## Query orientation (517)
