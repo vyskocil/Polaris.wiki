@@ -1,4 +1,4 @@
-## Goto
+## Goto (519)
 The goto command allow to move the head toward a given target designated by its altitude-azimuth coordinates (alt,az).
 The command has the following form:
 
@@ -25,7 +25,7 @@ then it start moving toward the target and when it is reached it send the follow
 
 `519@ret:0;track:1;#`
 
-## Compass alignment
+## Compass alignment (527)
 This is the first step when going to astro mode in the smartphone app this allow to orient the head versus the North. The command used to set the orientation is the following:
 
 ```
@@ -43,7 +43,7 @@ The Polaris should respond with:
 527@ret:0;#
 ```
 
-## One star alignment
+## One star alignment (530)
 
 The celestial alignment is achieved in 3 steps:
 
@@ -87,7 +87,7 @@ Then the Polaris responds with:
 
 `530@step:2;ret:0;#`
 
-## Start / stop tracking
+## Start / stop tracking (531)
 
 The command used to start or stop the tracking is:
 
@@ -108,7 +108,7 @@ state: 0 if we asked to stop or 1 if we asked to start tracking
 
 After some other commands (goto `519`, compass `527`, turn around astro axis `534`) we may receive a `531` response with `ret` value in 0...3. 
 
-## Precision moves
+## Precision moves (532, 533, 534)
 These are the moves that could be done in the smartphone app using the virtual joysticks in precision mode with speed between 0 and 5.
 
 ### Rotations around alt and az axis
