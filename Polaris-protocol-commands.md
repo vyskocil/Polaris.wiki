@@ -143,10 +143,10 @@ state: 0 release the key (stop moving), 1 press the key (start moving), 2 ? (see
 speed: rotation speed between 1 and 5
 ```
 
-The Polaris should respond with a `531` for for `state: 0` or `state: 1`, but there is no response when `state: 2` was used:
+The Polaris should reply with a `531` response when `state: 0` or `state: 1` were sent, but there is no response when `state: 2` was used:
 
 ```
 531@ret:<ret>;#
 
-ret: 1 if state was 0, 2 if state was 1
+ret: 1 if <state> was 0, 2 if <state> was 1
 ```
