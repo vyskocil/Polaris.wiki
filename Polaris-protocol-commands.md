@@ -142,3 +142,11 @@ key: 0 for the left key, 1 for the right key, this allow to choose the direction
 state: 0 release the key (stop moving), 1 press the key (start moving), 2 ? (seems like 1)
 speed: rotation speed between 1 and 5
 ```
+
+The Polaris should respond with a `531` for for `state: 0` or `state: 1`, but there is no response when `state: 2` was used:
+
+```
+531@ret:<ret>;#
+
+ret: 1 if state was 0, 2 if state was 1
+```
