@@ -117,8 +117,14 @@ These are the move that could be achieved using the left virtual joystick in the
 ```
 1&532&3&key:<key>;state:<state>;level:<speed>;#
 
-key: 0 for the left key, 1 for the right key, this allow to choose the direction of the rotation
-state: 0 release the key (stop moving), 1 press the key (start moving), 2 long press, sent after 2s since start moving (continue moving)
+key: 0 for the left key, 
+     1 for the right key,
+     this allow to choose the direction of the rotation
+
+state: 0 release the key (stop moving)
+       1 press the key (start moving)
+       2 long press, sent after 2s since start moving (continue moving)
+
 speed: rotation speed between 1 and 5
 ```
 
@@ -127,10 +133,29 @@ and one for the alt axis:
 ```
 1&533&3&key:<key>;state:<state>;level:<speed>;#
 
-key: 0 for the up key, 1 for the down key, , this allow to choose the direction of the rotation
-state: 0 release the key (stop moving), 1 press the key (start moving), 2 long press, sent after 2s since start moving (continue moving)
+key: 0 for the left key, 
+     1 for the right key,
+     this allow to choose the direction of the rotation
+
+state: 0 release the key (stop moving)
+       1 press the key (start moving)
+       2 long press, sent after 2s since start moving (continue moving)
+
 speed: rotation speed between 1 and 5
 ```
+
+The Polaris should reply with a `531` response (tracking status) when `state: 0` or `state: 1` were sent, but there is no response when `state: 2` was used:
+
+```
+531@ret:<ret>;#
+
+ret: 1 if <state> was 0, 2 if <state> was 1
+```
+
+The move has several phases:
+- At key press: the tracking is set to state 2 (what does it mean ?) 
+- At key press + 2s: the `532` or `533` command is sent again with `state:2` 
+- When key is released: the move stop, tracking is put back in state 1 (normal tracking)
 
 ### Rotation around astro axis
 This is the command to achieve precision rotation around the astro axis:
@@ -138,15 +163,26 @@ This is the command to achieve precision rotation around the astro axis:
 ```
 1&534&3&key:<key>;state:<state>;level:<speed>;#
 
-key: 0 for the left key, 1 for the right key, this allow to choose the direction of the rotation
-state: 0 release the key (stop moving), 1 press the key (start moving), 2 long press, sent after 2s since start moving (continue moving)
+key: 0 for the left key, 
+     1 for the right key,
+     this allow to choose the direction of the rotation
+
+state: 0 release the key (stop moving)
+       1 press the key (start moving)
+       2 long press, sent after 2s since start moving (continue moving)
+
 speed: rotation speed between 1 and 5
 ```
 
-The Polaris should reply with a `531` response when `state: 0` or `state: 1` were sent, but there is no response when `state: 2` was used:
+The Polaris should reply with a `531` response (tracking status) when `state: 0` or `state: 1` were sent, but there is no response when `state: 2` was used:
 
 ```
 531@ret:<ret>;#
 
 ret: 1 if <state> was 0, 2 if <state> was 1
 ```
+
+The move has several phases:
+- At key press: the tracking is set to state 2 (what does it mean ?) 
+- At key press + 2s: the `534` command is sent again with `state:2` 
+- When key is released: the move stop, tracking is put back in state 1 (normal tracking)
