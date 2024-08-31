@@ -1,5 +1,48 @@
 # Commands
 
+## Current state
+
+The following command query the Polaris about the current state
+
+```
+1&284&2&-1#
+```
+
+The response depends on the mode, for astro mode (8) it is:
+
+```
+284@mode:<mode>;state:<state>;track:<track>;speed:<speed>;halfSpeed:<halfSpeed>;remNum:<remNum>;runTime:<runTime>;photoNum:<photoNum>;#
+
+mode: 8 (Astro)
+state:
+track:
+speed:
+halfSpeed:
+remNum:
+runTime:
+photoNum:
+```
+
+## Change mode
+
+This command is used to switch between the modes (photo, astro, timelapse,...)
+
+```
+1&285&2&mode:<mode>;#
+
+mode: 1 Photo, 2 Pano, 3 Focus stack, 4 Timelapse, 5 Path-lapse, 6 HDR, 
+      7 Sun, 8 Astro, 9 Free program, 10 Video
+```
+
+The Polaris responds with the following:
+
+```
+285@mode:<mode>;ret:<ret>;#
+mode: the new mode
+ret:
+```
+
+
 ## Query orientation (517)
 This command query the Polaris about its orientation around the 3 axis:
 
