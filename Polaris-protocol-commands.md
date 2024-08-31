@@ -15,12 +15,12 @@ The response depends on the mode, for astro mode (8) it is:
 
 mode: 8 (Astro)
 state:
-track:
-speed:
-halfSpeed:
-remNum:
-runTime:
-photoNum:
+track: tracking status, 0 stopped, 1 is tracking, 3 celestial alignment is not done
+speed: 0
+halfSpeed: 0
+remNum: used when the Polaris is controlling a camera and taking pictures
+runTime: used when the Polaris is controlling a camera and taking pictures
+photoNum: used when the Polaris is controlling a camera and taking pictures
 ```
 
 ## Change mode
@@ -39,9 +39,34 @@ The Polaris responds with the following:
 ```
 285@mode:<mode>;ret:<ret>;#
 mode: the new mode
-ret:
+ret: 0 if successful
 ```
 
+## Quick move (513, 514, 521)
+
+### Rotation around az axis
+
+```
+1&513&3&speed:<speed>;#
+
+speed: rotation speed in [-2000...2000]
+```
+
+### Rotation around alt axis
+
+```
+1&514&3&speed:<speed>;#
+
+speed: rotation speed in [-2000...2000]
+```
+
+### Rotation around astro axis
+
+```
+1&521&3&speed:<speed>;#
+
+speed: rotation speed in [-2000...2000]
+```
 
 ## Query orientation (517)
 This command query the Polaris about its orientation around the 3 axis:
