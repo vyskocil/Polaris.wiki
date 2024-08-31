@@ -212,14 +212,14 @@ The Polaris is sending information periodically or after some events that are no
 
 ## Current orientation (518)
 
-The Polaris sent periodically this information about its orientation after switching to astro mode and alignment has been done.
+The Polaris sent periodically this information about its orientation after switching to astro mode and compass alignment has been done.
 					
 ```
-518@w:<w0>;x:<x0>;y:<y0>;z:<z0>;w:<w1>;x:<x1>;y:<y1>;z:<z1>;compass:<compass>;alt:<alt>;#
+518@w:<w0>;x:<x0>;y:<y0>;z:<z0>;w:<w1>;x:<x1>;y:<y1>;z:<z1>;compass:<az>;alt:<alt>;#
 
 w0,x0,y0,z0: a quaternion that should represent a oriented axe in 3d space 
 w1,x1,y1,z1: a quaternion that should represent a oriented axe in 3d space 
-compass: compass orientation (180 mean North)
-alt: alt orientation 
+az: current azimuth (0 is North, 90 is East, 180 is South, 270 is West)
+alt: opposite of the current altitude (-90 mean up, 0 mean horizontal, 90 mean down)
 ```
 
