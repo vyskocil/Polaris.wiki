@@ -1,3 +1,20 @@
+## Query orientation (517)
+This command query the Polaris about its orientation around the 3 axis:
+
+```
+1&517&3&-1#
+```
+
+The response has this form:
+
+```
+517@yaw:<current_yaw>;pitch:<current_pitch>;roll:<current_roll>;#
+
+current_yaw: the current rotation around the yaw axis (azimuth)
+current_pitch: the current rotation around the pitch axis (elevation)
+current_roll: the current rotation around the roll axis (astro rotation)
+```
+
 ## Goto (519)
 The goto command allow to move the head toward a given target designated by its altitude-azimuth coordinates (alt,az).
 The command has the following form:
