@@ -17,6 +17,8 @@ current_pitch: the current rotation around the pitch axis (elevation)
 current_roll: the current rotation around the roll axis (astro rotation)
 ```
 
+We don't understand yet what the values of `<current_yaw>`, `<current_pitch>` and `current_roll` mean.
+
 ## Goto (519)
 The goto command allow to move the head toward a given target designated by its altitude-azimuth coordinates (alt,az).
 The command has the following form:
