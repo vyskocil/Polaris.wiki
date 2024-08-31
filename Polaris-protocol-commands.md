@@ -106,7 +106,7 @@ The Polaris should respond with:
 state: 0 if we asked to stop or 1 if we asked to start tracking
 ```
 
-After some other commands (goto `519`, compass `527`, turn around astro axis `534`) we may receive a `531` response with `ret` value in 0...3. 
+After some other commands (goto `519`, compass `527`, precision move `532`, `533`, `534`) we may receive a `531` response with `ret` value in 0...3. 
 
 ## Precision moves (532, 533, 534)
 These are the moves that could be done in the smartphone app using the virtual joysticks in precision mode with speed between 0 and 5.
