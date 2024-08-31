@@ -91,10 +91,10 @@ If the timeout (about 0.1s) expire since the last reveived `514` command, the tr
 
 ### Rotation around astro axis
 
+This command rotate the head around the astro axis at a given speed for a small amount of time (0.1s). To achieve long rotation the command should be repeated every 0.05s
+
 ```
 1&521&3&speed:<speed>;#
-
-This command rotate the head around the astro axis at a given speed for a small amount of time (0.1s). To achieve long rotation the command should be repeated every 0.05s
 
 speed: rotation speed in [-2000...2000]
 ```
