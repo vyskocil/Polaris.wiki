@@ -213,8 +213,9 @@ The Polaris is sending information periodically or after some events that are no
 ## Current orientation (518)
 
 The Polaris sent periodically this information about its orientation after switching to astro mode and alignment has been done.
-
-```							518@w:<w0>;x:<x0>;y:<y0>;z:<z0>;w:<w1>;x:<x1>;y:<y1>;z:<z1>;compass:<compass>;alt:<alt>;#
+					
+```
+518@w:<w0>;x:<x0>;y:<y0>;z:<z0>;w:<w1>;x:<x1>;y:<y1>;z:<z1>;compass:<compass>;alt:<alt>;#
 
 w0,x0,y0,z0: a quaternion that should represent a oriented axe in 3d space 
 w1,x1,y1,z1: a quaternion that should represent a oriented axe in 3d space 
