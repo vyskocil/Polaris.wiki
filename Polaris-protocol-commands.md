@@ -1,6 +1,6 @@
 # Commands
 
-## Current state
+## Current state (284)
 
 The following command query the Polaris about the current state
 
@@ -23,7 +23,7 @@ runTime: used when the Polaris is controlling a camera and taking pictures
 photoNum: used when the Polaris is controlling a camera and taking pictures
 ```
 
-## Change mode
+## Change mode (285)
 
 This command is used to switch between the modes (photo, astro, timelapse,...)
 
