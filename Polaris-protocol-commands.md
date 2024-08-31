@@ -1,3 +1,5 @@
+# Commands
+
 ## Query orientation (517)
 This command query the Polaris about its orientation around the 3 axis:
 
@@ -203,3 +205,21 @@ The move has several phases:
 - At key press: the tracking is set to state 2 (what does it mean ?) 
 - At key press + 2s: the `534` command is sent again with `state:2` 
 - When key is released: the move stop, tracking is put back in state 1 (normal tracking)
+
+# Unsolicited responses
+
+The Polaris is sending information periodically or after some events that are not the result of a command sent from the application
+
+## Current orientation (518)
+
+The Polaris sent periodically this information about its orientation after switching to astro mode and alignment has been done.
+
+```								518@w:<w0>;x:<x0>;y:<y0>;z:<z0>;w:<w1>;x:<x1>;y:<y1>;z:<z1>;compass:<compass>;alt:<alt>;#
+
+w0,x0,y0,z0: a quaternion that should represent a oriented axe in 3d space 
+w1,x1,y1,z1: a quaternion that should represent a oriented axe in 3d space 
+compass: compass orientation (180 mean North)
+alt: alt orientation 
+
+```
+
