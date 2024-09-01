@@ -337,3 +337,13 @@ az: current azimuth (0 is North, 90 is East, 180 is South, 270 is West)
 alt: opposite of the current altitude (-90 mean up, 0 mean horizontal, 90 mean down)
 ```
 
+# Errors
+
+## Physical limits
+
+If a physical limit occur when moving the head the following error is sent by the Polaris:
+
+```
+797@errorCode:-1203;#
+```
+
