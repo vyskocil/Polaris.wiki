@@ -329,6 +329,40 @@ The move has several phases:
 - At key press + 2s: the `534` command is sent again with `state:2` 
 - When key is released: the move stop, tracking is put back in state 1 (normal tracking)
 
+## Query space on the SDCard (775)
+
+The command to check the free and used space on the SDCard is the following:
+
+```
+1&775&2&-1#
+```
+
+The Polaris responds with:
+
+```
+775@status:1;totalspace:<totalspace>;freespace:<freespace>;usespace:<usespace>;#
+
+totalspace: total SDCard capacity 
+freespace: free space on the SDCard
+usespace: used space on the SDCard
+```
+
+## Query battery capacity (778)
+
+This query the remaining battery capacity and if the Polaris is connected to a power source:
+
+```
+1&778&2&-1#
+```
+
+
+```
+778@capacity:<capacity>;charge:<charge>;#
+
+capacity: remaining capacity between 0 and 100
+charge: 1 if the Polaris is connected to a power source, 0 otherwise
+```
+
 # Unsolicited responses
 
 The Polaris is sending information periodically or after some events that are not the result of a command sent from the application
