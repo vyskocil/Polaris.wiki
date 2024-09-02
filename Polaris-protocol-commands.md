@@ -1,5 +1,19 @@
 # Commands
 
+## Keep alive (h)
+
+The Polaris app is sending every 5s what seems to be a keep alive:
+
+```
+h#
+```
+
+The Polaris responds with:
+
+```
+h#
+```
+
 ## Current state (284)
 
 The following command query the Polaris about the current state
