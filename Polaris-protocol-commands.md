@@ -355,6 +355,7 @@ This query the remaining battery capacity and if the Polaris is connected to a p
 1&778&2&-1#
 ```
 
+The Polaris responds with:
 
 ```
 778@capacity:<capacity>;charge:<charge>;#
