@@ -337,6 +337,18 @@ az: current azimuth (0 is North, 90 is East, 180 is South, 270 is West)
 alt: opposite of the current altitude (-90 mean up, 0 mean horizontal, 90 mean down)
 ```
 
+##  Tracking state changed (531)
+
+When some events occur the current tracking state could be changed by the Polaris with the following response:
+
+```
+531@ret:<ret>;#
+
+ret: 0 no tracking
+     1 tracking is active
+     2 tracking paused
+```
+
 # Errors
 
 ## Physical limits
