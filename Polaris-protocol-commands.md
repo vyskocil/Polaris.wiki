@@ -347,6 +347,7 @@ When some events occur the current tracking state could be changed by the Polari
 ret: 0 no tracking
      1 tracking is active
      2 tracking paused
+     3 celestial alignment not done
 ```
 
 # Errors
