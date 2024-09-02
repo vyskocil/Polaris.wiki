@@ -382,6 +382,16 @@ az: current azimuth (0 is North, 90 is East, 180 is South, 270 is West)
 alt: opposite of the current altitude (-90 mean up, 0 mean horizontal, 90 mean down)
 ```
 
+## Polaris signature ? (525)
+
+The Polaris is sending periodically this at about 15-30s intervals: 
+
+```
+525@Tempa509caxxxxxxxxxxxx ;#
+```
+
+It's not yet known if the value is the same for all the Polaris or not.
+
 ##  Tracking state changed (531)
 
 When some events occur the current tracking state could be changed by the Polaris with the following response:
