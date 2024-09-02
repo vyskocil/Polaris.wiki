@@ -157,6 +157,16 @@ then it start moving toward the target and when it is reached it send the follow
 
 `519@ret:0;track:1;#`
 
+## Reset rotation (523)
+
+This command is used to reset the rotation on a axis, ie going to the home position:
+
+```
+1&523&3&axis:<axis>;#
+
+axis: 1 for az axis, 2 for alt axis, 3 for astro axis
+```
+
 ## Compass alignment (527)
 This is the first step when going to astro mode in the smartphone app this allow to orient the head versus the North. The command used to set the orientation is the following:
 
