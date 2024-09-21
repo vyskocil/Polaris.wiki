@@ -377,6 +377,19 @@ The Polaris responds with:
 capacity: remaining capacity between 0 and 100
 charge: 1 if the Polaris is connected to a power source, 0 otherwise
 ```
+## Connection request (808)
+
+This command setup a client context, it allows to keep the connection open
+
+```
+1&808&2&type:0;#
+```
+
+The Polaris responds with:
+
+```
+808@ret:0;#
+```
 
 # Unsolicited responses
 
