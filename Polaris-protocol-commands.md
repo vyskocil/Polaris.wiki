@@ -56,6 +56,24 @@ mode: the new mode
 ret: 0 if successful
 ```
 
+## Query connected DSLR (286)
+
+```
+1&286&2&-1#
+```
+
+The Polaris responds with the following if no DSLR is connected to the Polaris:
+
+```
+286@manufacturer:none;model:none;state:-5;storage:0;photoFormat:0;
+```
+
+It may respond the following if a Canon R5 is connected:
+
+```
+286@manufacturer:canon.inc;model:canon eos r5;state:1;storage:1;photoFormat:1;#
+```
+
 ## Quick move (513, 514, 521)
 
 ### Rotation around az axis
