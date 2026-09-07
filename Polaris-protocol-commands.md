@@ -19,7 +19,7 @@ The Polaris responds with:
 h#
 ```
 
-# Unknown Camera Panorama Msg from App (271)
+## Unknown Camera Panorama Msg from App (271)
 The BP App can send the following command to the Polaris
 ```
 1&271&2&step:11;
