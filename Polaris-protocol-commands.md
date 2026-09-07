@@ -1,3 +1,8 @@
+# Startup sequence
+
+On opening a connection, the BP App sends the following messages to the Polaris in sequence:
+790, 799, 296, 300, 298, 524, 782, 778, 775, 284, 802, 824, 286, 780, 305, 286, 520, 547, 305, 802
+
 # Commands
 
 ## Keep alive (h)
@@ -13,6 +18,27 @@ The Polaris responds with:
 ```
 h#
 ```
+
+# Unknown Camera Panorama Msg from App (271)
+The BP App can send the following command to the Polaris
+```
+1&271&2&step:11;
+```
+The Polaris responds with the following:
+```
+271@step:11;state:0;
+```
+
+## Camera Lapse Msg From App (272)
+On opening a connection, the BP App sends the following
+```
+1&272&2&step:10#
+```
+The Polaris responds with the following:
+```
+272@step:9;state:1;
+```
+
 
 ## Current state (284)
 
@@ -72,6 +98,46 @@ It may respond the following if a Canon R5 is connected:
 
 ```
 286@manufacturer:canon.inc;model:canon eos r5;state:1;storage:1;photoFormat:1;#
+```
+
+## Query Mode (296)
+On opening a connection, the BP App sends the following command to query the current mode.
+```
+1&296&2&-100#
+```
+The Polaris responds with the following:
+```
+296@mode:0;
+```
+
+## Query ExTime (298)
+On opening a connection, the BP App sends the following command to query the ExTime.
+```
+1&298&2&-100#
+```
+The Polaris responds with the following:
+```
+298@ExTime:100;
+```
+
+## Query HDMI Connection (300)
+On opening a connection, the BP App sends the following command to query the HDMI connection.
+```
+1&300&2&-100#
+```
+The Polaris responds with the following:
+```
+300@hdmi:1;
+```
+
+## Unknown Camera HG message from App (305)
+On opening a connection, the BP App sends the following
+```
+1&305&2&step:2;#
+```
+The Polaris responds with the following:
+```
+305@step:2;state:0;
 ```
 
 ## Quick move (513, 514, 521)
@@ -189,6 +255,18 @@ then it start moving toward the target and when it is reached it send the follow
 
 `519@ret:0;track:1;#`
 
+## Request AHRS Position Update State Change(520)
+On opening a connection, the BP App sends the following command to request a change in the state of the AHRS. Turning it on causes the Polaris to send quaternion and Compass/Altitude updates every 200ms.
+```
+1&520&2&state:{state};#
+state: '0' off; '1' on
+```
+The Polaris responds with the following:
+```
+520@ret:{state};
+```
+
+
 ## Reset rotation (523)
 
 This command is used to reset the rotation on a axis, ie going to the home position:
@@ -198,6 +276,17 @@ This command is used to reset the rotation on a axis, ie going to the home posit
 
 axis: 1 for az axis, 2 for alt axis, 3 for astro axis
 ```
+
+## PushAstroAxisStateToApp(524)
+On opening a connection, the BP App sends the following
+```
+1&524&3&-100#
+```
+The Polaris responds with the  GimbalInfo boolean ExAxisOn:
+```
+524@state:1;
+```
+
 
 ## Compass alignment (527)
 This is the first step when going to astro mode in the smartphone app this allow to orient the head versus the North. The command used to set the orientation is the following:
@@ -361,6 +450,40 @@ The move has several phases:
 - At key press + 2s: the `534` command is sent again with `state:2` 
 - When key is released: the move stop, tracking is put back in state 1 (normal tracking)
 
+## Query L-Bracket Lens Correction State (545)
+The BP App can send the following command to the Polaris to query the state of the camera lens direction / L-Bracket setting
+```
+1&545&3&-100#
+```
+The Polaris responds with the following:
+```
+545@dir:1;
+```
+
+
+## Set L-Bracket Lens Correction State (546)
+The BP App can send the following command to the Polaris to change the camera lens direction (for celestial tracking only)
+```
+1&546&3&dir:{state}#
+state: '0' is off and '1' is on
+```
+The Polaris responds with the following:
+```
+546@ret:0;
+```
+
+
+## UserParamCTX(547)
+On opening a connection, the BP App sends the following
+```
+1&547&3&-100#
+```
+The Polaris responds with the s32AutoLevelEn:
+```
+547@val:-100;
+```
+
+
 ## Query space on the SDCard (775)
 
 The command to check the free and used space on the SDCard is the following:
@@ -395,18 +518,83 @@ The Polaris responds with:
 capacity: remaining capacity between 0 and 100
 charge: 1 if the Polaris is connected to a power source, 0 otherwise
 ```
-## Connection request (808)
 
-This command setup a client context, it allows to keep the connection open
+## Query Hardware and Firmware Versions (780)
+On opening a connection, the BP App sends the following command to query the hardware and firmware versions of the Polaris.
+```
+1&780&2&-100#
+```
+The Polaris responds with the following:
+```
+780@hw:1.3.1.4;sw:6.0.0.54;exAxis:1.0.2.14;sv:1;ov: ;
+```
 
+
+## Set Clock (782)
+On opening a connection, the BP App sends the following command to set the clock in the Polaris.
+```
+1&782&2&date:{date_str};time:{time_str};zone:{offset_seconds}#
+date_str: YYYY-MM-DD
+time_str: HH:MM:SS
+offset_seconds: Timezone eg GMT+10 is '+36000'
+```
+The Polaris responds with the following:
+```
+782@ret:0;
+```
+
+
+## Get Password and Challenge (790)
+On opening a connection, the BP App sends the following command to query the password and security question of the Polaris.
+```
+1&790&2&step:1#
+```
+The Polaris responds with the following:
+```
+790@step:1;password:<pwd>;securityQ:<id>;securityA:<ans>;
+pwd: the polaris login password, Base64-encoded string.
+id: the security question ID, a number eg, '1' or '2'
+ans: answer to the security question, Base64-encoded string.
+```
+
+## Password Msg Process (799)
+On opening a connection, the BP App sends the following
+```
+1&799&2&-100#
+```
+The Polaris responds with the following:
+```
+799@ret:-1;
+```
+
+## Query Wifi Band Request (802)
+On opening a connection, the BP App sends the following command to query the Polaris Band, not sure what that is?
+```
+1&802&3&-100#
+```
+The Polaris responds with the following:
+```
+802@band:1;
+```
+
+## Create Connect Context Request (808)
+On opening a connection, the BP App sends the following command to create a connection context for the App. This command is critical for the connection to remain open to the App; otherwise, Polaris will drop the connection after a couple of minutes.
 ```
 1&808&2&type:0;#
 ```
-
-The Polaris responds with:
-
+The Polaris responds with the following:
 ```
-808@ret:0;#
+808@ret:0;
+```
+
+## OMS/stUpgrade Context (824)
+On opening a connection, the BP App sends the following
+```
+1&824&3&-100#
+```
+The Polaris responds with the following:
+```
+824@val:-100;
 ```
 
 # Unsolicited responses
